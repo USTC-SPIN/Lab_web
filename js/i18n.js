@@ -58,7 +58,7 @@
     '研讨会聚焦面向建成环境数字孪生的视觉智能，将于2026年9月8日在瑞典马尔默举行': 'The workshop focuses on visual intelligence for built-environment digital twins and will take place on 8 September 2026 in Malmö, Sweden.',
     '我们的论文SPS被AAAI 2027接收': 'SPS Accepted by AAAI 2027',
     'SPS：从多视图图像重建带持久开放词汇语义的显式平面表示': 'SPS: Reconstructing explicit planar surfaces with persistent open-vocabulary semantics from multi-view images.',
-    'Semantic Planar Splatting 方法概览图': 'Semantic Planar Splatting method overview',
+    'Semantic Planar Splatting 方法流程图': 'Semantic Planar Splatting pipeline overview',
     '我们的论文Text2Loc++被TPAMI 2026接收': 'Text2Loc++ Accepted by TPAMI 2026',
     'Text2Loc++：面向自然语言描述的可泛化三维点云定位': 'Text2Loc++: Generalizable 3D point-cloud localization from natural-language descriptions.',
     '我们的论文SemCityLoc被ECCV 2026接收': 'SemCityLoc Accepted by ECCV 2026',

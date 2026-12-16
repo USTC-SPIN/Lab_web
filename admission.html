@@ -323,42 +323,183 @@
       color: var(--dark-gray);
     }
 
-    .contact-info {
-      background-color: white;
+    .application-contact {
+      scroll-margin-top: calc(var(--header-height) + 20px);
+      padding: 48px 0;
+    }
+
+    .application-panel {
+      display: grid;
+      grid-template-columns: 32% minmax(0, 1fr);
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--mid-gray);
       border-radius: var(--card-radius);
-      padding: 25px;
-      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-      margin-top: 50px;
+      box-shadow: var(--soft-shadow);
     }
 
-    .contact-header {
-      margin-bottom: 20px;
-      text-align: center;
+    .application-intro {
+      position: relative;
+      padding: 32px 32px 84px;
+      background: linear-gradient(125deg, #123e83, #096aca);
+      color: #f0f6ff;
     }
 
-    .contact-methods {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 20px;
-      justify-content: center;
+    .application-intro h2 {
+      margin-bottom: 12px;
+      font-size: 1.75rem;
+      color: white;
     }
 
-    .contact-method {
-      display: flex;
-      align-items: center;
-      gap: 15px;
+    .application-intro p {
+      margin: 0;
+      line-height: 1.75;
+      text-wrap: balance;
     }
 
-    .contact-icon {
-      width: 50px;
-      height: 50px;
-      background-color: rgba(var(--primary-rgb), 0.1);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--primary-color);
-      font-size: 1.2rem;
+    .application-intro svg {
+      position: absolute;
+      bottom: 10px;
+      right: 24px;
+      width: min(85%, 320px);
+    }
+
+    .application-fields {
+      display: grid;
+      margin: 0;
+      padding: 0 clamp(20px, 3vw, 40px);
+    }
+
+    .application-field {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: center;
+      gap: 6px 16px;
+      padding: 25px 0;
+    }
+
+    .application-field + .application-field {
+      border-top: 1px solid var(--mid-gray);
+    }
+
+    .application-field dt {
+      color: var(--dark-gray);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .application-field dd {
+      margin: 0;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .application-field .copy-action {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      align-self: center;
+    }
+
+    #application-email {
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #075fbe;
+      transition: color 0.2s ease;
+    }
+
+    #application-email:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+    }
+
+    #application-subject {
+      display: block;
+      text-wrap: balance;
+      color: var(--secondary-color);
+      font-size: clamp(1.05rem, 1.55vw, 1.2rem);
+      user-select: all;
+    }
+
+    #application-subject:lang(en) {
+      font-family: Arial, sans-serif;
+      font-size: clamp(1rem, 1.5vw, 1.125rem);
+    }
+
+    .application-copy {
+      min-width: 88px;
+      min-height: 40px;
+      padding: 8px 12px;
+      border: 1px solid #c9def7;
+      border-radius: 9px;
+      background: #f3f8ff;
+      color: #075db6;
+      font: 500 0.875rem var(--body-font);
+      cursor: pointer;
+    }
+
+    .application-copy:hover {
+      background: #e4efff;
+      border-color: #83b4ec;
+    }
+
+    .application-copy i {
+      margin-right: 6px;
+    }
+
+    .application-copy.is-copied {
+      color: #116346;
+      border-color: #b7e3d2;
+      background: #edfbf5;
+    }
+
+    .application-panel :focus-visible {
+      outline: 3px solid #0867d1;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 940px) {
+      .application-panel {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .application-intro {
+        padding: 24px;
+      }
+
+      .application-intro svg {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .application-contact {
+        padding: 28px 0;
+      }
+
+      .application-intro {
+        padding: 20px;
+      }
+
+      .application-field {
+        padding: 12px 0 20px;
+        align-items: center;
+        gap: 6px 8px;
+      }
+
+      .application-field dd:first-of-type {
+        grid-column: 1 / -1;
+      }
+
+      .application-field .copy-action {
+        grid-row: 1;
+      }
+
+      .application-copy {
+        min-width: 76px;
+        min-height: 44px;
+        padding: 6px 8px;
+      }
     }
 
     @media (max-width: 768px) {
@@ -386,11 +527,6 @@
 
       .date-marker {
         margin: 0;
-      }
-
-      .contact-methods {
-        flex-direction: column;
-        align-items: flex-start;
       }
     }
 
@@ -713,42 +849,45 @@
           </div>
         </div> -->
 
-    <div class="contact-info">
-      <div class="contact-header">
-        <h3>联系方式</h3>
-        <p>请有意向的同学将个人简历（含GPA）、成绩单、代表性项目或论文材料发送至邮箱：yan.xia@ustc.edu.cn，邮件标题请注明“应聘实习/硕士/博士/博士后+姓名+学校”。</p>
+    <section id="contact" class="application-contact" aria-labelledby="application-contact-title">
+      <div class="container">
+        <div class="application-panel">
+          <div class="application-intro">
+            <h2 id="application-contact-title">联系方式</h2>
+            <p>请在邮件中附上个人简历（含 GPA）、成绩单以及代表性项目或论文。</p>
+            <svg viewBox="0 0 320 72" fill="none" aria-hidden="true">
+              <path d="M1 51C59 69 131 41 115 20C98 -2 65 32 112 51C152 68 216 54 260 27"
+                stroke="#a9d7ff" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"/>
+              <path d="M262 23L316 3L301 52L284 36L274 45L276 30Z" fill="#e9f6ff"/>
+              <path d="M276 30L316 3L284 36L274 45Z" fill="#89c6ff"/>
+            </svg>
+          </div>
+          <dl class="application-fields">
+            <div class="application-field">
+              <dt>收件人 · 夏彦教授</dt>
+              <dd>
+                <a id="application-email" href="mailto:yan.xia@ustc.edu.cn">yan.xia@ustc.edu.cn</a>
+              </dd>
+              <dd class="copy-action">
+                <button type="button" class="application-copy" aria-label="复制邮箱" data-copy="application-email" hidden>
+                  <i class="far fa-copy" aria-hidden="true"></i><span role="status">复制</span>
+                </button>
+              </dd>
+            </div>
+            <div class="application-field">
+              <dt>邮件主题</dt>
+              <dd>
+                <strong id="application-subject">应聘实习/硕士/博士/博士后+姓名+学校</strong>
+              </dd>
+              <dd class="copy-action">
+                <button type="button" class="application-copy" aria-label="复制邮件主题" data-copy="application-subject" hidden>
+                  <i class="far fa-copy" aria-hidden="true"></i><span role="status">复制</span>
+                </button>
+              </dd>
+            </div>
+          </dl>
+        </div>
       </div>
-      <!-- <div class="contact-methods">
-        <div class="contact-method">
-          <div class="contact-icon">
-            <i class="fas fa-envelope"></i>
-          </div>
-          <div>
-            <h4>联系邮箱</h4>
-            <p>yan.xia@ustc.edu.cn</p>
-          </div>
-        </div> -->
-      <!-- <div class="contact-method">
-          <div class="contact-icon">
-            <i class="fas fa-phone"></i>
-          </div>
-          <div>
-            <h4>招生电话</h4>
-            <p>+86 123 4567 8901</p>
-          </div>
-        </div> -->
-      <!-- <div class="contact-method">
-          <div class="contact-icon">
-            <i class="fas fa-building"></i>
-          </div>
-          <div>
-            <h4>招生办公室</h4>
-            <p>中国科学技术大学人工智能与数据科学学院</p>
-          </div>
-        </div> -->
-    </div>
-    </div>
-    </div>
     </section>
   </main>
 
@@ -816,7 +955,47 @@
 
   <!-- JavaScript -->
   <script src="js/script.js"></script>
-  <script src="js/i18n.js?v=20261011c"></script>
+  <script src="js/i18n.js?v=20261216a"></script>
+  <script>
+    (function () {
+      const email = document.getElementById('application-email');
+      const subject = document.getElementById('application-subject');
+      function updateMailLink() {
+        email.href = 'mailto:' + email.textContent + '?subject=' + encodeURIComponent(subject.textContent);
+      }
+      updateMailLink();
+      document.addEventListener('spin:languagechange', updateMailLink);
+
+      if (!navigator.clipboard?.writeText || !window.spinI18n) return;
+      document.querySelectorAll('.application-copy').forEach(button => {
+        const field = document.getElementById(button.dataset.copy);
+        const label = button.querySelector('span');
+        const icon = button.querySelector('i');
+        let timer;
+        function reset() {
+          clearTimeout(timer);
+          button.classList.remove('is-copied');
+          icon.className = 'far fa-copy';
+          label.textContent = window.spinI18n.translate('复制');
+        }
+        button.hidden = false;
+        button.addEventListener('click', async () => {
+          reset();
+          try {
+            await navigator.clipboard.writeText(field.textContent);
+            button.classList.add('is-copied');
+            icon.className = 'fas fa-check';
+            label.textContent = window.spinI18n.translate('已复制');
+          } catch {
+            window.getSelection().selectAllChildren(field);
+            label.textContent = window.spinI18n.translate('手动复制');
+          }
+          timer = setTimeout(reset, 2200);
+        });
+        document.addEventListener('spin:languagechange', reset);
+      });
+    }());
+  </script>
   <script>
     (function () {
       var modal = document.getElementById('ug-requirements-modal');
